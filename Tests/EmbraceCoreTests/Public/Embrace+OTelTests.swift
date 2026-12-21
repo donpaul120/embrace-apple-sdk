@@ -12,6 +12,7 @@ import XCTest
 final class Embrace_OTelTests: XCTestCase {
 
     var client: Embrace!
+    private let stateProvider = MockEmbraceSDKStateProvider()
 
     override func setUpWithError() throws {
         client = try Embrace(
@@ -45,7 +46,7 @@ final class Embrace_OTelTests: XCTestCase {
             embraceStorage: .createInMemoryDb()
         )
         // Override sdkStateProvider so isEnabled returns true without calling start()
-        c.sessionController.sdkStateProvider = MockEmbraceSDKStateProvider()
+        c.sessionController.sdkStateProvider = stateProvider
         EmbraceOTel.setup(spanProcessors: [spanProcessor])
         c.sessionController.startSession(state: .foreground)
         return c
